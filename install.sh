@@ -80,7 +80,7 @@ get_beta() {
 
 check_closed() {
     local rc
-    pgrep -x cueya >/dev/null && fail "请先在 cueya 中按 ⌘Q 完全退出，再运行安装命令。" || rc=$?
+    pgrep -a -x cueya >/dev/null && fail "请先在 cueya 中按 ⌘Q 完全退出，再运行安装命令。" || rc=$?
     [[ "$rc" == 1 ]] || fail "无法确认 cueya 是否正在运行。"
 }
 field() { /usr/bin/plutil -extract "$2" raw -o - "$1/Contents/Info.plist"; }
